@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MD-ZTEF Zero Trust Evaluation App</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Application navigation">
+        <div class="brand">
+          <div class="brand-mark">ZT</div>
+          <div>
+            <strong>MD-ZTEF</strong>
+            <span>AI Risk Evaluation</span>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <button class="nav-item active" data-view="dashboard" title="Dashboard">
+            <span aria-hidden="true">◫</span>
+            <span>Dashboard</span>
+          </button>
+          <button class="nav-item" data-view="risk" title="Risk scoring">
+            <span aria-hidden="true">◎</span>
+            <span>Risk Scoring</span>
+          </button>
+          <button class="nav-item" data-view="simulation" title="Attack simulation">
+            <span aria-hidden="true">▣</span>
+            <span>Simulation</span>
+          </button>
+          <button class="nav-item" data-view="framework" title="Framework coverage">
+            <span aria-hidden="true">▥</span>
+            <span>Framework</span>
+          </button>
+          <button class="nav-item" data-view="reports" title="Reports">
+            <span aria-hidden="true">⇩</span>
+            <span>Reports</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-note">
+          <span>Model</span>
+          <strong>AI-Enhanced Zero Trust</strong>
+          <small>Isolation Forest + Random Forest style risk pipeline</small>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Final Year Project Prototype</p>
+            <h1>Multi-Dimensional Evaluation Framework for Zero Trust Security</h1>
+          </div>
+          <div class="header-actions">
+            <button class="icon-btn" id="resetData" title="Reset demo data" aria-label="Reset demo data">↺</button>
+            <button class="primary-btn" id="runFullSimulation">Run Evaluation</button>
+          </div>
+        </header>
+
+        <section id="dashboard" class="view active">
+          <div class="metric-grid" id="metricCards"></div>
+
+          <div class="panel-grid">
+            <section class="panel wide">
+              <div class="panel-head">
+                <div>
+                  <h2>Security Model Comparison</h2>
+                  <p>Traditional perimeter security, Standard Zero Trust, and the proposed MD-ZTEF under identical attack scenarios.</p>
+                </div>
+                <select id="chartMetric" aria-label="Chart metric">
+                  <option value="asr">ASR (%)</option>
+                  <option value="mttd">MTTD (s)</option>
+                  <option value="mttr">MTTR (s)</option>
+                  <option value="uarr">UARR (%)</option>
+                  <option value="spo">SPO CPU (%)</option>
+                </select>
+              </div>
+              <canvas id="comparisonChart" width="900" height="360" aria-label="Comparison chart"></canvas>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head compact">
+                <h2>Access Decision</h2>
+              </div>
+              <div class="risk-gauge">
+                <canvas id="riskGauge" width="280" height="180" aria-label="Risk gauge"></canvas>
+                <div class="risk-readout">
+                  <strong id="riskScore">0</strong>
+                  <span id="riskCategory">Low Risk</span>
+                </div>
+              </div>
+              <div class="decision-box" id="decisionBox"></div>
+            </section>
+          </div>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Recent Evaluation Events</h2>
+                <p>Generated from the thesis attack scenarios and risk-score mapping.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Scenario</th>
+                    <th>Domain</th>
+                    <th>Risk</th>
+                    <th>Decision</th>
+                    <th>MTTD</th>
+                    <th>MTTR</th>
+                  </tr>
+                </thead>
+                <tbody id="eventRows"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section id="risk" class="view">
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>AI-Driven Session Risk Assessment</h2>
+                <p>Adjust the session features from Chapter Three and calculate a risk score from 0 to 100.</p>
+              </div>
+              <button class="secondary-btn" id="scoreSession">Calculate Score</button>
+            </div>
+
+            <div class="form-grid" id="riskInputs"></div>
+          </section>
+        </section>
+
+        <section id="simulation" class="view">
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Attack Scenario Simulation</h2>
+                <p>Run the five controlled scenarios used to evaluate the three security configurations.</p>
+              </div>
+              <div class="segmented" role="group" aria-label="Security model">
+                <button class="segment" data-model="traditional">Traditional</button>
+                <button class="segment" data-model="zta">Standard ZTA</button>
+                <button class="segment active" data-model="ai">MD-ZTEF</button>
+              </div>
+            </div>
+            <div class="scenario-grid" id="scenarioCards"></div>
+          </section>
+        </section>
+
+        <section id="framework" class="view">
+          <div class="domain-grid" id="domainCards"></div>
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Metric Formulas</h2>
+                <p>Operational definitions used by the evaluation framework.</p>
+              </div>
+            </div>
+            <div class="formula-grid" id="formulaCards"></div>
+          </section>
+        </section>
+
+        <section id="reports" class="view">
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Evaluation Report</h2>
+                <p>Export current simulated results for inclusion in project documentation or presentation.</p>
+              </div>
+              <div class="button-row">
+                <button class="secondary-btn" id="downloadCsv">CSV</button>
+                <button class="secondary-btn" id="downloadJson">JSON</button>
+              </div>
+            </div>
+            <textarea id="reportText" readonly aria-label="Evaluation report"></textarea>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
